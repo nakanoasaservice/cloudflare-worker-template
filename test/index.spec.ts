@@ -6,19 +6,15 @@ import { describe, expect, it } from "vite-plus/test";
 const IncomingRequest = Request<unknown, IncomingRequestCfProperties>;
 
 describe("Hello World worker", () => {
-	it("responds with Hello World! (unit style)", async () => {
-		const request = new IncomingRequest("http://example.com");
-		// Create an empty context to pass to `worker.fetch()`.
-		const response = await exports.default.fetch(request, env);
-		expect(await response.text()).toMatchInlineSnapshot(
-			'"{"message":"Hello World!"}"',
-		);
-	});
+  it("responds with Hello World! (unit style)", async () => {
+    const request = new IncomingRequest("http://example.com");
+    // Create an empty context to pass to `worker.fetch()`.
+    const response = await exports.default.fetch(request, env);
+    expect(await response.text()).toMatchInlineSnapshot('"{"message":"Hello World!"}"');
+  });
 
-	it("responds with Hello World! (integration style)", async () => {
-		const response = await exports.default.fetch("https://example.com");
-		expect(await response.text()).toMatchInlineSnapshot(
-			'"{"message":"Hello World!"}"',
-		);
-	});
+  it("responds with Hello World! (integration style)", async () => {
+    const response = await exports.default.fetch("https://example.com");
+    expect(await response.text()).toMatchInlineSnapshot('"{"message":"Hello World!"}"');
+  });
 });
