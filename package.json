@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "deploy": "cf deploy",
-    "preview": "cf previews deploy",
+    "deploy:preview": "cf previews deploy",
     "dev": "cf dev",
     "test": "vp test run",
     "cf-typegen": "cf workers types",
