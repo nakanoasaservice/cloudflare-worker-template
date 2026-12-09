@@ -30,7 +30,7 @@ export default defineConfig({
 });
 
 /**
- * Worker Previews (`pnpm preview`) are built from this same file. To give
+ * Worker Previews (`pnpm deploy:preview`) are built from this same file. To give
  * Previews their own resources, export a function instead and branch on
  * `isPreview`:
  *

@@ -21,15 +21,15 @@ pnpm run dev
 
 ## Commands
 
-| Command               | Description                       |
-| --------------------- | --------------------------------- |
-| `pnpm run dev`        | Start local dev server            |
-| `pnpm run deploy`     | Deploy to Cloudflare Workers      |
-| `pnpm run preview`    | Deploy a Worker Preview           |
-| `pnpm run test`       | Run tests                         |
-| `pnpm run check`      | Lint, format and type check       |
-| `pnpm run check:fix`  | Auto-fix lint and format issues   |
-| `pnpm run cf-typegen` | Generate Cloudflare binding types |
+| Command                   | Description                       |
+| ------------------------- | --------------------------------- |
+| `pnpm run dev`            | Start local dev server            |
+| `pnpm run deploy`         | Deploy to Cloudflare Workers      |
+| `pnpm run deploy:preview` | Deploy a Worker Preview           |
+| `pnpm run test`           | Run tests                         |
+| `pnpm run check`          | Lint, format and type check       |
+| `pnpm run check:fix`      | Auto-fix lint and format issues   |
+| `pnpm run cf-typegen`     | Generate Cloudflare binding types |
 
 ## Project Structure
 
@@ -54,7 +54,7 @@ Types for `Env` are generated into `.cloudflare/types` (not committed) by
 ### Previews
 
 [Worker Previews](https://developers.cloudflare.com/workers/previews/) are
-isolated copies of the Worker with their own URL. `pnpm run preview` deploys one
+isolated copies of the Worker with their own URL. `pnpm run deploy:preview` deploys one
 named after the current branch.
 
 To create Previews for pull requests automatically, connect the repository with
