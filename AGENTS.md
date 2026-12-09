@@ -5,7 +5,7 @@ STOP. Your knowledge of Cloudflare Workers APIs and limits may be outdated. Alwa
 ## Docs
 
 - https://developers.cloudflare.com/workers/
-- MCP: `https://docs.mcp.cloudflare.com/mcp`
+- Search: `pnpm exec cf docs search "<question>"`
 - Hono: https://hono.dev/docs · CLI: `pnpm dlx @hono/cli <command>`
 
 For all limits and quotas, retrieve from the product's `/platform/limits/` page. eg. `/workers/platform/limits`

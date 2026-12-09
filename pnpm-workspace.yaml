@@ -21,7 +21,7 @@ peerDependencyRules:
   allowedVersions:
     vitest: "*"
 
-# Vite+ selects Node from package.json; do not let pnpm override CI matrices.
+# Vite+ selects Node from package.json; do not let pnpm override it.
 runtimeOnFail: ignore
 minimumReleaseAgeExclude:
   - "@cloudflare/build-output-utils@1.0.0"
