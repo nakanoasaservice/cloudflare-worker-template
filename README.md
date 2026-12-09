@@ -25,6 +25,7 @@ pnpm run dev
 | --------------------- | --------------------------------- |
 | `pnpm run dev`        | Start local dev server            |
 | `pnpm run deploy`     | Deploy to Cloudflare Workers      |
+| `pnpm run preview`    | Deploy a Worker Preview           |
 | `pnpm run test`       | Run tests                         |
 | `pnpm run check`      | Lint, format and type check       |
 | `pnpm run check:fix`  | Auto-fix lint and format issues   |
@@ -35,18 +36,34 @@ pnpm run dev
 ```
 src/
   index.ts   # Entry point
-wrangler.jsonc # Wrangler configuration
+cloudflare.config.ts # Cloudflare CLI (cf) configuration
 ```
 
 ## Configuration
 
-Edit [wrangler.jsonc](wrangler.jsonc) to configure:
+The project is developed, built and deployed with the [Cloudflare CLI (`cf`)](https://developers.cloudflare.com/cf/).
+Edit [cloudflare.config.ts](cloudflare.config.ts) to configure:
 
-- Environment variables (`vars`)
-- Secrets (`secrets`)
-- Bindings (KV, R2, D1, AI, etc.)
+- Inline values, secrets and bindings (KV, R2, D1, AI, etc.) under `worker.env`
 - Static assets
-- Service bindings
+- Routes, custom domains and other triggers
+
+Types for `Env` are generated into `.cloudflare/types` (not committed) by
+`pnpm run dev`, `pnpm run build` and `pnpm run cf-typegen`.
+
+### Previews
+
+[Worker Previews](https://developers.cloudflare.com/workers/previews/) are
+isolated copies of the Worker with their own URL. `pnpm run preview` deploys one
+named after the current branch.
+
+[.github/workflows/preview.yml](.github/workflows/preview.yml) deploys a
+Preview named `pr-<number>` for every pull request, comments its URL, and
+deletes it when the pull request closes. To turn it on, add the repository
+secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them the
+workflow does nothing. If you rename the Worker, update the name in the
+workflow's cleanup job too. Preview URLs are public unless you protect them
+with Cloudflare Access.
 
 ### Runtime versions
 

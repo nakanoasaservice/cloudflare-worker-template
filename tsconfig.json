@@ -23,6 +23,8 @@
 
 		/* Disable emitting files from a compilation. */
 		"noEmit": true,
+		/* cloudflare.config.ts imports the Worker entrypoint by its .ts path. */
+		"allowImportingTsExtensions": true,
 
 		/* Ensure that each file can be safely transpiled without relying on other imports. */
 		"isolatedModules": true,
@@ -43,11 +45,12 @@
 		"noUncheckedIndexedAccess": true,
 		"noPropertyAccessFromIndexSignature": true,
 
-		"types": [
-			"./worker-configuration.d.ts",
-			"node",
-			"@cloudflare/vitest-plugin/types"
-		]
+		"types": ["node", "@cloudflare/vitest-plugin/types"]
 	},
-	"include": ["worker-configuration.d.ts", "src/**/*.ts", "test/**/*.ts"]
+	"include": [
+		".cloudflare/types",
+		"cloudflare.config.ts",
+		"src/**/*.ts",
+		"test/**/*.ts"
+	]
 }
