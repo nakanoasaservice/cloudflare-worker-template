@@ -20,7 +20,7 @@
     "@cloudflare/vite-plugin": "^2.0.0",
     "@cloudflare/vitest-plugin": "^1.11.1",
     "@hono/cli": "^1.0.0",
-    "@types/node": "^26.4.1",
+    "@types/node": "^26.6.11",
     "cf": "^1.0.0",
     "vite": "catalog:",
     "vite-plus": "catalog:",
