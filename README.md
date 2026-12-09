@@ -57,13 +57,10 @@ Types for `Env` are generated into `.cloudflare/types` (not committed) by
 isolated copies of the Worker with their own URL. `pnpm run preview` deploys one
 named after the current branch.
 
-[.github/workflows/preview.yml](.github/workflows/preview.yml) deploys a
-Preview named `pr-<number>` for every pull request, comments its URL, and
-deletes it when the pull request closes. To turn it on, add the repository
-secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`; without them the
-workflow does nothing. If you rename the Worker, update the name in the
-workflow's cleanup job too. Preview URLs are public unless you protect them
-with Cloudflare Access.
+To create Previews for pull requests automatically, connect the repository with
+[Workers Builds](https://developers.cloudflare.com/workers/ci-cd/builds/), enable
+Preview Builds, and set the preview command to `npx cf previews deploy`. Preview
+URLs are public unless you protect them with Cloudflare Access.
 
 ### Runtime versions
 
