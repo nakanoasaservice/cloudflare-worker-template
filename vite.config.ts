@@ -4,8 +4,6 @@ import { defineConfig } from "vite-plus";
 
 export default defineConfig({
   plugins: [cloudflareTest({ config: true }), cloudflare()],
-  // Oxfmt defaults. skills-lock.json is written by the skills CLI.
-  fmt: { ignorePatterns: ["skills-lock.json"] },
   // Oxlint, with type-aware rules and type checking (replaces tsc --noEmit).
   lint: {
     plugins: ["typescript", "unicorn", "oxc", "import"],
