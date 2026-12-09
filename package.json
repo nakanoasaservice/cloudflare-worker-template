@@ -7,13 +7,11 @@
     "deploy": "cf deploy",
     "preview": "cf previews deploy",
     "dev": "cf dev",
-    "start": "cf dev",
     "test": "vp test run",
     "cf-typegen": "cf workers types",
     "check:fix": "vp check --fix",
     "check": "vp check",
-    "build": "vp run build:worker",
-    "build:worker": "cf build"
+    "build": "cf build"
   },
   "dependencies": {
     "hono": "^5.0.0"
@@ -21,6 +19,7 @@
   "devDependencies": {
     "@cloudflare/vite-plugin": "^2.0.0",
     "@cloudflare/vitest-plugin": "^1.11.1",
+    "@hono/cli": "^1.0.0",
     "@types/node": "^26.4.1",
     "cf": "^1.0.0",
     "vite": "catalog:",

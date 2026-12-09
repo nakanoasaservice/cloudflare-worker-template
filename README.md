@@ -72,7 +72,5 @@ and `vp run <script>` to run with the declared versions. `pnpm` commands also us
 them when the Vite+ shims are active. The project-local CLI alone does not switch
 Node.js versions.
 
-CI reads the same manifest automatically; compatibility-test matrices explicitly
-override Node.js. pnpm runtime management is disabled so it does not override
-Vite+'s selection. Keep any consumer-facing `engines.node` support range separate
-from the development pin.
+CI reads the same manifest automatically. pnpm runtime management is disabled so
+it does not override Vite+'s selection.
