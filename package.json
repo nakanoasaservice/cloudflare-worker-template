@@ -1,37 +1,37 @@
 {
-	"name": "cloudflare-worker-template",
-	"version": "0.0.0",
-	"private": true,
-	"type": "module",
-	"packageManager": "pnpm@12.21.0",
-	"scripts": {
-		"deploy": "cf deploy",
-		"preview": "cf previews deploy",
-		"dev": "cf dev",
-		"start": "cf dev",
-		"test": "vp test run",
-		"cf-typegen": "cf workers types",
-		"check:fix": "vp check --fix",
-		"check": "vp check",
-		"build": "vp run build:worker",
-		"build:worker": "cf build"
-	},
-	"dependencies": {
-		"hono": "^5.0.0"
-	},
-	"devDependencies": {
-		"@cloudflare/vite-plugin": "^2.0.0",
-		"@cloudflare/vitest-plugin": "^1.11.1",
-		"@types/node": "^26.4.1",
-		"cf": "^1.0.0",
-		"vite": "catalog:",
-		"vite-plus": "catalog:",
-		"vitest": "catalog:"
-	},
-	"devEngines": {
-		"runtime": {
-			"name": "node",
-			"version": "24.22.1"
-		}
-	}
+  "name": "cloudflare-worker-template",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy": "cf deploy",
+    "preview": "cf previews deploy",
+    "dev": "cf dev",
+    "start": "cf dev",
+    "test": "vp test run",
+    "cf-typegen": "cf workers types",
+    "check:fix": "vp check --fix",
+    "check": "vp check",
+    "build": "vp run build:worker",
+    "build:worker": "cf build"
+  },
+  "dependencies": {
+    "hono": "^5.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "@cloudflare/vitest-plugin": "^1.11.1",
+    "@types/node": "^26.4.1",
+    "cf": "^1.0.0",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.1"
+    }
+  },
+  "packageManager": "pnpm@12.21.0"
 }
