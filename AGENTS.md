@@ -16,13 +16,17 @@ For all limits and quotas, retrieve from the product's `/platform/limits/` page.
 | ------------------------------ | ------------------------- |
 | `pnpm run dev`                 | Local development         |
 | `pnpm run deploy`              | Deploy to Cloudflare      |
+| `pnpm run preview`             | Deploy a Worker Preview   |
 | `pnpm run cf-typegen`          | Generate TypeScript types |
 | `pnpm run check`               | Lint + format + typecheck |
 | `pnpm run check:fix`           | Lint + format (autofix)   |
 | `pnpm run test`                | Run tests                 |
 | `pnpm dlx @hono/cli <command>` | Hono CLI                  |
 
-Run `cf-typegen` after changing bindings in wrangler.jsonc.
+This project uses the Cloudflare CLI (`cf`, https://developers.cloudflare.com/cf/), not Wrangler. Configuration lives in `cloudflare.config.ts`.
+Find commands with `pnpm exec cf cli search "<task>"` and docs with `pnpm exec cf docs search "<question>"`.
+
+Run `cf-typegen` after changing bindings in cloudflare.config.ts.
 
 ## Node.js Compatibility
 

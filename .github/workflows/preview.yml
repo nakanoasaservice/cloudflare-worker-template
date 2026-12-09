@@ -1,0 +1,91 @@
+# Deploys a Worker Preview for every pull request and deletes it when the pull
+# request closes. https://developers.cloudflare.com/workers/previews/
+#
+# Needs the repository secrets CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID.
+# Without them (a fresh copy of this template, a fork, Dependabot) the jobs
+# pass without deploying anything.
+name: Preview
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+permissions:
+  contents: read
+  pull-requests: write
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+env:
+  PREVIEW_NAME: pr-${{ github.event.pull_request.number }}
+jobs:
+  deploy:
+    name: Deploy Preview
+    if: github.event.action != 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - id: credentials
+        name: Check for Cloudflare credentials
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Cloudflare credentials are not available; skipping the Preview."
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: steps.credentials.outputs.available == 'true'
+        uses: actions/checkout@v7
+      - if: steps.credentials.outputs.available == 'true'
+        uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          cache: true
+      - id: preview
+        if: steps.credentials.outputs.available == 'true'
+        name: Create or update Preview
+        # cf logs to stderr and prints the result as JSON on stdout.
+        run: |
+          set -o pipefail
+          output="$(./node_modules/.bin/cf previews deploy --preview-name "$PREVIEW_NAME")"
+          printf '%s\n' "$output"
+          echo "url=$(printf '%s' "$output" | jq -er '.preview_urls[0]')" >> "$GITHUB_OUTPUT"
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: steps.credentials.outputs.available == 'true'
+        name: Comment Preview URL
+        run: |
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" \
+            --edit-last --create-if-none --body "Preview: $PREVIEW_URL"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PREVIEW_URL: ${{ steps.preview.outputs.url }}
+
+  cleanup:
+    name: Delete Preview
+    if: github.event.action == 'closed'
+    runs-on: ubuntu-latest
+    steps:
+      - id: credentials
+        name: Check for Cloudflare credentials
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Cloudflare credentials are not available; nothing to delete."
+          fi
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - if: steps.credentials.outputs.available == 'true'
+        uses: actions/checkout@v7
+      - if: steps.credentials.outputs.available == 'true'
+        uses: voidzero-dev/setup-vp@v1.22.0
+        with:
+          cache: true
+      - if: steps.credentials.outputs.available == 'true'
+        name: Delete Preview
+        # Keep the Worker name in sync with cloudflare.config.ts.
+        run: ./node_modules/.bin/cf previews delete "$PREVIEW_NAME" --worker naas-cloudflare-worker-template --force
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
